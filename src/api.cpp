@@ -9,7 +9,9 @@ std::string version() {
 }
 
 // --- routing ---------------------------------------------------------------
-// PLACEHOLDER_API_ROUTER
+std::string router_kind() {
+    return "prefix-tree";
+}
 std::string route(const std::string& path) {
     return "unrouted:" + path;
 }
