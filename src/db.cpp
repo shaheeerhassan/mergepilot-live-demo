@@ -16,7 +16,9 @@ std::string statement_name(int id) {
 }
 
 // --- cache -----------------------------------------------------------------
-// PLACEHOLDER_DB_QUERY_CACHE
+bool cache_enabled() {
+    return true;
+}
 int cache_entries() {
     return 0;
 }
