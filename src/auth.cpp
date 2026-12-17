@@ -4,7 +4,9 @@
 namespace auth {
 
 // --- guard -----------------------------------------------------------------
-// PLACEHOLDER_AUTH_GUARD
+bool guard_enabled() {
+    return true;
+}
 bool looks_like_token(const std::string& token) {
     return token.size() > 8;
 }
