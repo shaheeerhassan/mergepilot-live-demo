@@ -20,7 +20,9 @@ bool needs_refresh(int seconds_left) {
 }
 
 // --- expiry ----------------------------------------------------------------
-// PLACEHOLDER_AUTH_EXPIRY
+int expiry_grace_seconds() {
+    return 30;
+}
 int lifetime_seconds() {
     return 3600;
 }
