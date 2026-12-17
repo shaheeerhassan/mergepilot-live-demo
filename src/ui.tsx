@@ -26,9 +26,14 @@ export function ScheduleList() {
 }
 
 // --- merge dashboard -------------------------------------------------------
-// PLACEHOLDER_UI_MERGE_DASHBOARD
 export function MergeDashboard() {
-  return <main data-testid="dashboard">draft</main>;
+  return (
+    <main data-testid="dashboard">
+      <DatabasePanel />
+      <ScheduleList />
+      <p>Merge sequence ready</p>
+    </main>
+  );
 }
 
 // --- footer ----------------------------------------------------------------
