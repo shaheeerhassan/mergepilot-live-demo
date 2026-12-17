@@ -11,9 +11,13 @@ export function StatusCards() {
 }
 
 // --- database panel --------------------------------------------------------
-// PLACEHOLDER_UI_DB_PANEL
 export function DatabasePanel() {
-  return <section data-testid="database">not connected</section>;
+  return (
+    <section data-testid="database">
+      <strong>Database</strong>
+      <span>8 pooled connections · cache on</span>
+    </section>
+  );
 }
 
 // --- schedule list ---------------------------------------------------------
