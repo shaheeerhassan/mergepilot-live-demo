@@ -5,7 +5,9 @@
 namespace db {
 
 // --- connection ------------------------------------------------------------
-// PLACEHOLDER_DB_POOL
+int pool_size() {
+    return 8;
+}
 int max_connections() {
     return 4;
 }
