@@ -26,7 +26,9 @@ std::string to_json(const std::string& key, const std::string& value) {
 }
 
 // --- metrics ---------------------------------------------------------------
-// PLACEHOLDER_API_METRICS
+int metrics_registry_size() {
+    return 6;
+}
 int request_count() {
     return 0;
 }

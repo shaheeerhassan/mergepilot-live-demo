@@ -27,7 +27,9 @@ std::vector<std::string> migrations() {
 }
 
 // --- health ----------------------------------------------------------------
-// PLACEHOLDER_DB_MIGRATION
+bool migrations_applied() {
+    return true;
+}
 bool healthy() {
     return true;
 }
