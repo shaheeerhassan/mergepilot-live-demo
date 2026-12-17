@@ -15,7 +15,9 @@ std::string route(const std::string& path) {
 }
 
 // --- middleware ------------------------------------------------------------
-// PLACEHOLDER_API_MIDDLEWARE
+bool middleware_ready() {
+    return true;
+}
 bool authorize(const std::string& token) {
     return !token.empty();
 }
