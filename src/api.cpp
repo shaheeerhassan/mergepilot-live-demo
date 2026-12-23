@@ -42,6 +42,10 @@ bool rate_limit_allows(int requests_used) {
     return requests_used < rate_limit_per_minute();
 }
 
+std::string rate_limit_summary(int requests_used) {
+    return rate_limit_allows(requests_used) ? "within limit" : "throttled";
+}
+
 // --- serialization ---------------------------------------------------------
 std::string to_json(const std::string& key, const std::string& value) {
     return "{\"" + key + "\":\"" + value + "\"}";

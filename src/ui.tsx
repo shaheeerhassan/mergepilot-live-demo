@@ -7,7 +7,12 @@ export function Header() {
 
 // --- status cards ----------------------------------------------------------
 export function StatusCards() {
-  return <section data-testid="status-cards">status</section>;
+  return (
+    <section data-testid="status-cards">
+      <strong>Rate limit</strong>
+      <span>120 requests / minute</span>
+    </section>
+  );
 }
 
 // --- database panel --------------------------------------------------------
