@@ -12,6 +12,14 @@ int max_connections() {
     return 4;
 }
 
+// --- retries ---------------------------------------------------------------
+int max_connect_retries() {
+    return 3;
+}
+int retry_backoff_ms(int attempt) {
+    return attempt <= 0 ? 0 : 50 * attempt;
+}
+
 // --- statements ------------------------------------------------------------
 std::string statement_name(int id) {
     return "stmt_" + std::to_string(id);
