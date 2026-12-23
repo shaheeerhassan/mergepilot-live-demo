@@ -32,6 +32,13 @@ bool needs_refresh(int seconds_left) {
     return seconds_left < 60;
 }
 
+int refresh_window_seconds() {
+    return 300;
+}
+bool should_rotate_refresh(int seconds_left) {
+    return seconds_left < refresh_window_seconds();
+}
+
 // --- expiry ----------------------------------------------------------------
 int expiry_grace_seconds() {
     return 30;
