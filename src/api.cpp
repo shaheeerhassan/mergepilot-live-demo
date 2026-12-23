@@ -1,4 +1,5 @@
 // api.cpp - request routing layer for the MergePilot live demo
+#include <atomic>
 #include <string>
 
 namespace api {
@@ -6,6 +7,15 @@ namespace api {
 // --- version ---------------------------------------------------------------
 std::string version() {
     return "1.0.0";
+}
+
+// --- request context -------------------------------------------------------
+std::string next_request_id() {
+    static std::atomic<unsigned long long> sequence{0};
+    return "req-" + std::to_string(++sequence);
+}
+std::string request_id_for(const std::string& path) {
+    return next_request_id() + ":" + path;
 }
 
 // --- routing ---------------------------------------------------------------
