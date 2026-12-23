@@ -6,7 +6,7 @@ namespace db {
 
 // --- connection ------------------------------------------------------------
 int pool_size() {
-    return 8;
+    return 12;
 }
 int max_connections() {
     return 4;
@@ -35,7 +35,7 @@ int cache_entries() {
 
 // --- migrations ------------------------------------------------------------
 std::vector<std::string> migrations() {
-    return {"001_init"};
+    return {"001_init", "002_audit"};
 }
 
 std::string migration_checksum(const std::string& migration) {
