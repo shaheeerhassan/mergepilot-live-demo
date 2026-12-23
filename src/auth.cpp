@@ -11,6 +11,11 @@ bool looks_like_token(const std::string& token) {
     return token.size() > 8;
 }
 
+// --- rate limits -----------------------------------------------------------
+int rate_limit_for_subject(const std::string& subject_key) {
+    return subject_key.rfind("service:", 0) == 0 ? 600 : 120;
+}
+
 // --- claims ----------------------------------------------------------------
 std::string subject(const std::string& token) {
     return token.substr(0, 6);
