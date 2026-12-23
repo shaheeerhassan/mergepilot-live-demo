@@ -38,6 +38,18 @@ std::vector<std::string> migrations() {
     return {"001_init"};
 }
 
+std::string migration_checksum(const std::string& migration) {
+    unsigned long long hash = 1469598103934665603ULL;
+    for (unsigned char ch : migration) {
+        hash ^= ch;
+        hash *= 1099511628211ULL;
+    }
+    return "fnv1a:" + std::to_string(hash);
+}
+bool verify_migration(const std::string& migration, const std::string& checksum) {
+    return migration_checksum(migration) == checksum;
+}
+
 // --- health ----------------------------------------------------------------
 bool migrations_applied() {
     return true;
