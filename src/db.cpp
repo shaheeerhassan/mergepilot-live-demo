@@ -6,7 +6,7 @@ namespace db {
 
 // --- connection ------------------------------------------------------------
 int pool_size() {
-    return 8;
+    return 12;
 }
 int max_connections() {
     return 4;
