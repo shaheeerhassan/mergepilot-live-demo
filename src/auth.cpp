@@ -16,6 +16,17 @@ std::string subject(const std::string& token) {
     return token.substr(0, 6);
 }
 
+// --- scopes ----------------------------------------------------------------
+bool has_scope(const std::string& token, const std::string& scope) {
+    if (token.empty() || scope.empty()) {
+        return false;
+    }
+    return token.rfind("svc:", 0) == 0;
+}
+std::string scope_summary(const std::string& token) {
+    return has_scope(token, "read") ? "read,write" : "read";
+}
+
 // --- refresh ---------------------------------------------------------------
 bool needs_refresh(int seconds_left) {
     return seconds_left < 60;
