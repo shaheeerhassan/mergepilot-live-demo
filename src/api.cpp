@@ -34,6 +34,14 @@ bool authorize(const std::string& token) {
     return !token.empty();
 }
 
+// --- rate limiting ---------------------------------------------------------
+int rate_limit_per_minute() {
+    return 120;
+}
+bool rate_limit_allows(int requests_used) {
+    return requests_used < rate_limit_per_minute();
+}
+
 // --- serialization ---------------------------------------------------------
 std::string to_json(const std::string& key, const std::string& value) {
     return "{\"" + key + "\":\"" + value + "\"}";
