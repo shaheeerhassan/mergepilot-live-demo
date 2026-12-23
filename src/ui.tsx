@@ -21,8 +21,32 @@ export function DatabasePanel() {
 }
 
 // --- schedule list ---------------------------------------------------------
-export function ScheduleList() {
-  return <ul data-testid="schedule" />;
+export type ScheduleEntry = {
+  id: number;
+  dependsOn: number[];
+};
+
+export function DependencyBadges({ dependsOn }: { dependsOn: number[] }) {
+  if (dependsOn.length === 0) {
+    return <span data-testid="badges">no dependencies</span>;
+  }
+  return (
+    <span data-testid="badges">
+      {dependsOn.map((id) => `#${id}`).join(", ")}
+    </span>
+  );
+}
+
+export function ScheduleList({ entries = [] }: { entries?: ScheduleEntry[] }) {
+  return (
+    <ul data-testid="schedule">
+      {entries.map((entry) => (
+        <li key={entry.id}>
+          #{entry.id} <DependencyBadges dependsOn={entry.dependsOn} />
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 // --- merge dashboard -------------------------------------------------------
