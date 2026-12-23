@@ -35,7 +35,7 @@ int cache_entries() {
 
 // --- migrations ------------------------------------------------------------
 std::vector<std::string> migrations() {
-    return {"001_init"};
+    return {"001_init", "002_audit"};
 }
 
 std::string migration_checksum(const std::string& migration) {
