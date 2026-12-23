@@ -17,6 +17,14 @@ std::string statement_name(int id) {
     return "stmt_" + std::to_string(id);
 }
 
+// --- statement cache -------------------------------------------------------
+int statement_cache_capacity() {
+    return 64;
+}
+std::string statement_cache_key(const std::string& request_id, int id) {
+    return request_id + ":" + statement_name(id);
+}
+
 // --- cache -----------------------------------------------------------------
 bool cache_enabled() {
     return true;
